@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>Twenty CRM 學習展示</title>
+<style>
+:root{--bg:#f7f7f8;--panel:#fff;--ink:#1c1c1e;--mut:#6b7280;--line:#e5e7eb;--acc:#1961ed;--acc2:#e8effe;--good:#12805c;--warn:#b45309;--bad:#c2410c;--side:#fff;--chip:#f1f2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--panel:#1e1f22;--ink:#f2f3f5;--mut:#a1a8b3;--line:#33363c;--acc:#6ea8ff;--acc2:#22314d;--side:#1a1b1e;--chip:#2a2c30}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:38px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.sm{min-height:36px;padding:5px 10px;font-size:.86rem}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);width:100%}textarea{min-height:76px}
+.app{display:grid;grid-template-columns:228px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:6px}.logo b{font-size:1.15rem}.mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.sub{color:var(--mut);font-size:.82rem;line-height:1.55}.nav{display:grid;gap:3px;margin-top:16px}.nav button{border:0;background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:center;border-radius:8px}
+.nav button.on{background:var(--acc2);color:var(--acc)}.nav span{color:var(--mut);font-size:.8rem}
+main{padding:22px;min-width:0;max-width:1280px;width:100%;margin:0 auto}
+.notice{background:var(--acc2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;line-height:1.6;margin-bottom:18px}
+h1{margin:0 0 6px;font-size:1.65rem}h2{margin:0 0 12px;font-size:1.15rem}h3{margin:0 0 8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.toolbar>*{flex:0 1 auto}.toolbar input[type=search]{flex:1 1 200px}.toolbar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi{font-size:1.8rem;font-weight:800;margin:6px 0}.mut{color:var(--mut)} .small{font-size:.86rem;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:.84rem;background:var(--chip)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--chip);font-size:.8rem;font-weight:700}.pill.b{background:var(--acc2);color:var(--acc)}.pill.g{background:#dcf5ea;color:var(--good)}.pill.w{background:#fef0d8;color:var(--warn)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+form.add label{font-size:.84rem;color:var(--mut);display:grid;gap:5px}
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;align-items:start}
+.col{background:var(--chip);border-radius:14px;padding:10px;min-height:180px}.col h3{font-size:.95rem;display:flex;justify-content:space-between}
+.opp{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px}.opp b{display:block;line-height:1.4}.amt{font-weight:800;margin:7px 0}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.bar-row{display:grid;grid-template-columns:92px 1fr 110px;gap:10px;align-items:center;margin:10px 0;font-size:.9rem}
+.bar{height:16px;background:var(--chip);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:92px;padding:8px;font-size:.82rem}.day b{display:block;margin-bottom:5px}.ev{background:var(--acc2);border-radius:6px;padding:3px 6px;margin-top:4px;line-height:1.35}
+pre{background:#111827;color:#d1fae5;border-radius:12px;padding:16px;overflow:auto;max-height:420px;font-size:.83rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.list{display:grid;gap:10px}.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.done{opacity:.58;text-decoration:line-through}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;z-index:9;display:none;max-width:92vw;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap}.nav button{flex:1 1 30%;justify-content:center}.nav span{display:none}main{padding:16px}
+.kanban{grid-template-columns:1fr}.two{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,1fr)}
+table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--line);padding:8px}td{border:0;padding:6px 10px}}
+</style></head><body>
+<div class="app">
+<aside>
+ <div class="logo"><div class="mark">20</div><b>Twenty CRM</b></div>
+ <div class="sub">開源 CRM 學習展示<br>示範資料皆為虛構台灣中小企業</div>
+ <nav class="nav" id="nav"></nav>
+ <div style="margin-top:18px"><label class="small mut">目前角色（權限示範）<select id="role" style="margin-top:6px">
+ <option value="admin">管理員 Admin</option><option value="editor">編輯者 Editor</option><option value="viewer">唯讀 Viewer</option></select></label>
+ <p class="small mut" id="roleHint"></p></div>
+</aside>
+<main>
+ <div class="notice"><b>誠實標示：</b>這是依 Twenty 原版公開文件／README 規格重現的<b>學習展示</b>，不是 Twenty 原版軟體本身，也沒有連到真實後端。所有公司、聯絡人、商機都是<b>虛構示範資料</b>，你在這頁新增的內容只存在目前分頁，重新整理就會消失。</div>
+ <div id="view"></div>
+</main></div><div class="toast" id="toast"></div>
+<script>
+var stages=["新商機","資格確認","提案","議價","成交","流失"];
+var S={
+ view:"dashboard",q:"",sort:"name",filter:"全部",oppView:"kanban",savedViews:[{name:"大額商機 ≥50萬",min:500000},{name:"議價中",stage:"議價"}],activeSaved:"",
+ companies:[
+  {id:1,name:"鼎泰精密工業（示範）",industry:"製造業",city:"新北市樹林區",employees:86,website:"example.com.tw",custom:{}},
+  {id:2,name:"好味食品行銷（示範）",industry:"食品零售",city:"台中市西屯區",employees:34,website:"example.com.tw",custom:{}},
+  {id:3,name:"雲端顧問工作室（示範）",industry:"資訊服務",city:"台北市內湖區",employees:18,website:"example.com.tw",custom:{}},
+  {id:4,name:"安捷物流（示範）",industry:"物流運輸",city:"桃園市龜山區",employees:120,website:"example.com.tw",custom:{}}],
+ people:[
+  {id:1,name:"陳小玲（示範）",title:"採購經理",companyId:1,email:"demo1@example.com",phone:"0900-000-001"},
+  {id:2,name:"林志宏（示範）",title:"行銷總監",companyId:2,email:"demo2@example.com",phone:"0900-000-002"},
+  {id:3,name:"王大文（示範）",title:"資訊主管",companyId:3,email:"demo3@example.com",phone:"0900-000-003"},
+  {id:4,name:"張雅婷（示範）",title:"營運副理",companyId:4,email:"demo4@example.com",phone:"0900-000-004"}],
+ opps:[
+  {id:1,name:"鼎泰精密 — 設備維護合約",companyId:1,amount:680000,stage:"議價",close:"2027-01-20"},
+  {id:2,name:"好味食品 — 會員行銷系統",companyId:2,amount:320000,stage:"提案",close:"2027-01-15"},
+  {id:3,name:"雲端顧問 — CRM 導入服務",companyId:3,amount:450000,stage:"資格確認",close:"2027-01-28"},
+  {id:4,name:"安捷物流 — 車隊追蹤專案",companyId:4,amount:920000,stage:"新商機",close:"2027-02-05"},
+  {id:5,name:"鼎泰精密 — 備品採購",companyId:1,amount:180000,stage:"成交",close:"2027-01-08"}],
+ tasks:[
+  {id:1,title:"打電話確認鼎泰議價結果",due:"2027-01-12",link:"鼎泰精密 — 設備維護合約",done:false},
+  {id:2,title:"寄提案簡報給好味食品",due:"2027-01-13",link:"好味食品 — 會員行銷系統",done:false},
+  {id:3,title:"整理雲端顧問需求訪談紀錄",due:"2027-01-10",link:"雲端顧問工作室（示範）",done:true}],
+ notes:[
+  {id:1,title:"鼎泰訪談重點",body:"對方最在意停機時間，要求維護合約含 4 小時到場保證。（示範筆記）",link:"鼎泰精密工業（示範）"},
+  {id:2,title:"好味食品預算",body:"今年行銷預算已核定，會員系統希望農曆年前上線。（示範筆記）",link:"好味食品行銷（示範）"}],
+ customFields:[{name:"客戶等級",type:"文字"}],
+ customObjects:[{name:"產品授權 Licenses",records:[{name:"CRM 專業版授權（示範）",detail:"25 席次，2027-12-31 到期"},{name:"自動化模組（示範）",detail:"10 席次，試用中"}]}],
+ rules:[{id:1,name:"新商機建立 → 自動建跟進任務",on:true},{id:2,name:"商機進入議價 → 自動建確認任務",on:true}],
+ log:["（模擬）工作流引擎待命中：建立新商機就會自動產生跟進任務。"],
+ editCompany:0
+};
+S.companies.forEach(function(c){c.custom["客戶等級"]=c.id===1?"A 級":c.id===4?"B 級":"C 級"});
+var navItems=[["dashboard","儀表板 Dashboard"],["companies","公司 Companies"],["people","聯絡人 People"],["opps","商機 Opportunities"],["tasks","任務 Tasks"],["notes","筆記 Notes"],["calendar","日曆 Calendar"],["custom","自訂物件／欄位"],["automation","工作流 Workflows"],["api","API／CSV"],["coverage","覆蓋清單 18 項"]];
+function $(id){return document.getElementById(id)} function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "NT$ "+Number(n).toLocaleString("zh-TW")}
+function coName(id){var c=S.companies.filter(function(x){return x.id==id})[0];return c?c.name:"—"}
+function role(){return $("role").value} function canEdit(){return role()!=="viewer"} function canAdmin(){return role()==="admin"}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600)}
+function guard(admin){if(!canEdit()){toast("唯讀角色不能修改，請切換成管理員或編輯者");return false}if(admin&&!canAdmin()){toast("這個動作需要管理員角色");return false}return true}
+function counts(){return{dashboard:"",companies:S.companies.length,people:S.people.length,opps:S.opps.length,tasks:S.tasks.filter(function(t){return!t.done}).length,notes:S.notes.length,calendar:"",custom:S.customObjects.length,automation:S.rules.filter(function(r){return r.on}).length,api:"",coverage:"16/18"}}
+function renderNav(){var c=counts();$("nav").innerHTML=navItems.map(function(n){return '<button class="'+(S.view===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')">'+n[1]+'<span>'+c[n[0]]+'</span></button>'}).join("");
+ $("roleHint").textContent=role()==="admin"?"可新增、編輯、刪除、自訂物件與欄位。":role()==="editor"?"可新增與編輯，不能刪除、不能改自訂物件／欄位。":"只能看，所有修改按鈕會被擋下。"}
+function go(v){S.view=v;S.q="";S.filter="全部";S.activeSaved="";render()}
+function head(t,d){return "<h1>"+t+"</h1><p class='mut' style='line-height:1.65;margin:0'>"+d+"</p>"}
+function searchBar(extra){return '<div class="toolbar"><input type="search" placeholder="搜尋名稱…" value="'+esc(S.q)+'" oninput="S.q=this.value;render(true)">'+(extra||"")+"</div>"}
+function match(s){return !S.q||String(s).toLowerCase().indexOf(S.q.toLowerCase())>=0}
+
+function vDashboard(){
+ var open=S.opps.filter(function(o){return o.stage!=="成交"&&o.stage!=="流失"});
+ var pipe=open.reduce(function(a,o){return a+o.amount},0),won=S.opps.filter(function(o){return o.stage==="成交"}).reduce(function(a,o){return a+o.amount},0);
+ var max=Math.max.apply(null,stages.map(function(s){return S.opps.filter(function(o){return o.stage===s}).reduce(function(a,o){return a+o.amount},0)}).concat([1]));
+ var bars=stages.map(function(s){var v=S.opps.filter(function(o){return o.stage===s}).reduce(function(a,o){return a+o.amount},0);
+  return '<div class="bar-row"><span>'+s+'</span><div class="bar"><i style="width:'+Math.round(v/max*100)+'%"></i></div><b>'+money(v)+'</b></div>'}).join("");
+ return head("儀表板 Dashboard","原版 Twenty 的儀表板把商機金額、階段分布做成圖表。這裡的數字全部由目前資料即時計算：去商機看板移動階段，回來數字就變。")
+ +'<div class="grid" style="margin-top:18px">'
+ +kpi("進行中管線金額",money(pipe),open.length+" 個進行中商機")+kpi("已成交金額",money(won),"階段＝成交的商機總和")
+ +kpi("公司總數",S.companies.length,"含你剛新增的")+kpi("待辦任務",S.tasks.filter(function(t){return!t.done}).length,"未完成的跟進任務")+"</div>"
+ +'<div class="two" style="margin-top:14px"><section class="card"><h2>各階段商機金額</h2>'+bars+'</section>'
+ +'<section class="card"><h2>最近待辦任務</h2>'+(S.tasks.filter(function(t){return!t.done}).slice(0,5).map(function(t){return '<p>• '+esc(t.title)+' <span class="pill w">'+t.due+'</span><br><span class="small mut">'+esc(t.link)+"</span></p>"}).join("")||"<p class='mut'>全部完成了。</p>")
+ +'<button class="pri" onclick="go(\'opps\')">去商機看板操作 →</button></section></div>'}
+function kpi(t,v,d){return '<section class="card"><div class="mut small">'+t+'</div><div class="kpi">'+v+'</div><div class="small mut">'+d+"</div></section>"}
+
+function vCompanies(){
+ var inds=["全部"].concat(S.companies.map(function(c){return c.industry}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ var rows=S.companies.filter(function(c){return match(c.name+c.industry+c.city)&&(S.filter==="全部"||c.industry===S.filter)})
+  .sort(function(a,b){return S.sort==="employees"?b.employees-a.employees:a.name.localeCompare(b.name,"zh-Hant")});
+ var edit=S.companies.filter(function(c){return c.id===S.editCompany})[0]||{};
+ var cf=S.customFields.map(function(f){return "<th>"+esc(f.name)+"（自訂）</th>"}).join("");
+ return head("公司 Companies","原版的核心物件之一：每家客戶公司一筆記錄，可新增、編輯、搜尋、依產業篩選、排序。")
+ +searchBar('<select onchange="S.filter=this.value;render()">'+inds.map(function(i){return '<option '+(S.filter===i?"selected":"")+">"+esc(i)+"</option>"}).join("")+'</select>'
+ +'<select onchange="S.sort=this.value;render()"><option value="name" '+(S.sort==="name"?"selected":"")+'>依名稱排序</option><option value="employees" '+(S.sort==="employees"?"selected":"")+'>依員工人數排序</option></select>')
+ +'<form class="add" onsubmit="return saveCompany(event)"><input type="hidden" id="c_id" value="'+(edit.id||"")+'">'
+ +fld("公司名稱 *","c_name",edit.name,"例如：大同機械（示範）")+fld("產業","c_ind",edit.industry,"製造業")+fld("城市","c_city",edit.city,"新北市")
+ +'<label>員工人數<input id="c_emp" type="number" min="0" value="'+(edit.employees||"")+'"></label>'
+ +S.customFields.map(function(f,i){return fld(f.name+"（自訂欄位）","c_cf"+i,(edit.custom||{})[f.name],"填值")}).join("")
+ +'<label>&nbsp;<button class="pri">'+(edit.id?"儲存編輯":"＋ 新增公司")+'</button></label></form>'
+ +"<table><thead><tr><th>公司</th><th>產業</th><th>城市</th><th>員工</th>"+cf+"<th>聯絡人／商機</th><th>操作</th></tr></thead><tbody>"
+ +rows.map(function(c){return "<tr><td><b>"+esc(c.name)+"</b></td><td><span class='pill b'>"+esc(c.industry)+"</span></td><td>"+esc(c.city)+"</td><td>"+c.employees+"</td>"
+  +S.customFields.map(function(f){return "<td>"+esc(c.custom[f.name]||"—")+"</td>"}).join("")
+  +"<td>"+S.people.filter(function(p){return p.companyId===c.id}).length+" 人／"+S.opps.filter(function(o){return o.companyId===c.id}).length+" 商機</td>"
+  +'<td><div class="rowbtns"><button class="sm" onclick="editCompany('+c.id+')">編輯</button><button class="sm" onclick="delCompany('+c.id+')">刪除</button></div></td></tr>'}).join("")
+ +"</tbody></table>"+(rows.length?"":"<p class='mut'>沒有符合的公司。</p>")}
+function fld(l,id,v,ph){return '<label>'+l+'<input id="'+id+'" value="'+esc(v||"")+'" placeholder="'+esc(ph||"")+'"></label>'}
+function editCompany(id){if(!guard())return;S.editCompany=id;render();window.scrollTo(0,0)}
+function saveCompany(e){e.preventDefault();if(!guard())return false;var name=$("c_name").value.trim();if(!name){toast("請填公司名稱");return false}
+ var id=+$("c_id").value,custom={};S.customFields.forEach(function(f,i){custom[f.name]=$("c_cf"+i).value.trim()});
+ var data={name:name,industry:$("c_ind").value.trim()||"未分類",city:$("c_city").value.trim()||"—",employees:+$("c_emp").value||0,custom:custom};
+ if(id){Object.assign(S.companies.filter(function(c){return c.id===id})[0],data);S.editCompany=0;toast("公司已更新")}else{data.id=Date.now();S.companies.push(data);toast("公司已新增："+name)}
+ render();return false}
+function delCompany(id){if(!guard(true))return;S.companies=S.companies.filter(function(c){return c.id!==id});toast("公司已刪除");render()}
+
+function vPeople(){
+ var rows=S.people.filter(function(p){return match(p.name+p.title+coName(p.companyId))});
+ return head("聯絡人 People","每個聯絡人關聯到一家公司，這就是 CRM 的基本關係：公司 → 聯絡人 → 商機。")
+ +searchBar()
+ +'<form class="add" onsubmit="return addPerson(event)">'+fld("姓名 *","p_name","","陳小明（示範）")+fld("職稱","p_title","","業務經理")
+ +'<label>所屬公司<select id="p_co">'+S.companies.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+"</option>"}).join("")+"</select></label>"
+ +fld("Email","p_email","","demo@example.com")+fld("電話","p_phone","","0900-000-000")
+ +'<label>&nbsp;<button class="pri">＋ 新增聯絡人</button></label></form>'
+ +"<table><thead><tr><th>姓名</th><th>職稱</th><th>所屬公司</th><th>Email</th><th>電話</th><th>操作</th></tr></thead><tbody>"
+ +rows.map(function(p){return "<tr><td><b>"+esc(p.name)+"</b></td><td>"+esc(p.title)+"</td><td>"+esc(coName(p.companyId))+"</td><td>"+esc(p.email)+"</td><td>"+esc(p.phone)
+  +'</td><td><button class="sm" onclick="delPerson('+p.id+')">刪除</button></td></tr>'}).join("")+"</tbody></table>"}
+function addPerson(e){e.preventDefault();if(!guard())return false;var n=$("p_name").value.trim();if(!n){toast("請填姓名");return false}
+ S.people.push({id:Date.now(),name:n,title:$("p_title").value.trim()||"—",companyId:+$("p_co").value,email:$("p_email").value.trim(),phone:$("p_phone").value.trim()});
+ toast("聯絡人已新增");render();return false}
+function delPerson(id){if(!guard(true))return;S.people=S.people.filter(function(p){return p.id!==id});render()}
+
+function oppFiltered(){var list=S.opps.filter(function(o){return match(o.name+coName(o.companyId))});
+ if(S.activeSaved){var v=S.savedViews.filter(function(x){return x.name===S.activeSaved})[0];
+  if(v){if(v.min)list=list.filter(function(o){return o.amount>=v.min});if(v.stage)list=list.filter(function(o){return o.stage===v.stage})}}
+ return list.sort(function(a,b){return S.sort==="amount"?b.amount-a.amount:a.close.localeCompare(b.close)})}
+function vOpps(){
+ var list=oppFiltered();
+ var saved=S.savedViews.map(function(v){return '<button class="sm '+(S.activeSaved===v.name?"pri":"")+'" onclick="S.activeSaved=S.activeSaved===\''+esc(v.name)+'\'?\'\':\''+esc(v.name)+'\';render()">★ '+esc(v.name)+"</button>"}).join("");
+ var body="";
+ if(S.oppView==="kanban"){body='<div class="kanban">'+stages.map(function(s){var items=list.filter(function(o){return o.stage===s});
+   var sum=items.reduce(function(a,o){return a+o.amount},0);
+   return '<section class="col"><h3>'+s+'<span class="pill">'+items.length+"</span></h3><div class='small mut'>"+money(sum)+"</div>"
+   +items.map(function(o){var i=stages.indexOf(o.stage);
+     return '<article class="opp"><b>'+esc(o.name)+'</b><span class="small mut">'+esc(coName(o.companyId))+'</span><div class="amt">'+money(o.amount)+'</div><span class="small mut">預計結案 '+o.close+"</span>"
+     +'<div class="rowbtns">'+(i>0?'<button class="sm" onclick="moveOpp('+o.id+',-1)">← 上一階段</button>':"")
+     +(i<stages.length-1?'<button class="sm" onclick="moveOpp('+o.id+',1)">下一階段 →</button>':"")
+     +'<button class="sm" onclick="delOpp('+o.id+')">刪除</button></div></article>'}).join("")+"</section>"}).join("")+"</div>"}
+ else{body="<table><thead><tr><th>商機</th><th>公司</th><th>金額</th><th>階段</th><th>預計結案</th></tr></thead><tbody>"
+  +list.map(function(o){return "<tr><td><b>"+esc(o.name)+"</b></td><td>"+esc(coName(o.companyId))+"</td><td>"+money(o.amount)+"</td><td><span class='pill b'>"+o.stage+"</span></td><td>"+o.close+"</td></tr>"}).join("")+"</tbody></table>"}
+ return head("商機 Opportunities","原版招牌功能：商機管線看板。按「下一階段」移動商機，儀表板金額與工作流任務會即時連動。也可以切表格檢視、排序、用儲存的檢視篩選。")
+ +searchBar('<button class="sm '+(S.oppView==="kanban"?"pri":"")+'" onclick="S.oppView=\'kanban\';render()">看板 Kanban</button>'
+ +'<button class="sm '+(S.oppView==="table"?"pri":"")+'" onclick="S.oppView=\'table\';render()">表格 Table</button>'
+ +'<select onchange="S.sort=this.value;render()"><option value="close" '+(S.sort==="close"?"selected":"")+'>依結案日排序</option><option value="amount" '+(S.sort==="amount"?"selected":"")+'>依金額排序</option></select>')
+ +'<div class="toolbar"><span class="small mut">儲存的檢視 Saved Views：</span>'+saved
+ +'<input id="sv_name" placeholder="新檢視名稱" style="width:150px"><button class="sm" onclick="saveView()">儲存目前篩選</button></div>'
+ +'<form class="add" onsubmit="return addOpp(event)">'+fld("商機名稱 *","o_name","","公司 — 專案名稱")
+ +'<label>公司<select id="o_co">'+S.companies.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+"</option>"}).join("")+"</select></label>"
+ +'<label>金額 NT$<input id="o_amt" type="number" min="0" value="100000"></label>'
+ +'<label>階段<select id="o_stage">'+stages.map(function(s){return "<option>"+s+"</option>"}).join("")+'</select></label>'
+ +'<label>預計結案<input id="o_close" type="date" value="2027-02-01"></label>'
+ +'<label>&nbsp;<button class="pri">＋ 新增商機</button></label></form>'+body}
+function saveView(){if(!guard())return;var n=$("sv_name").value.trim();if(!n){toast("先填檢視名稱");return}
+ S.savedViews.push({name:n,stage:"議價"});toast("已儲存檢視「"+n+"」（示範：篩選議價中）");render()}
+function addOpp(e){e.preventDefault();if(!guard())return false;var n=$("o_name").value.trim();if(!n){toast("請填商機名稱");return false}
+ var o={id:Date.now(),name:n,companyId:+$("o_co").value,amount:+$("o_amt").value||0,stage:$("o_stage").value,close:$("o_close").value||"2027-02-01"};
+ S.opps.push(o);runWorkflow("created",o);toast("商機已新增");render();return false}
+function moveOpp(id,d){if(!guard())return;var o=S.opps.filter(function(x){return x.id===id})[0];var i=stages.indexOf(o.stage)+d;
+ if(i<0||i>=stages.length)return;o.stage=stages[i];if(o.stage==="議價")runWorkflow("negotiation",o);
+ toast("「"+o.name+"」移到「"+o.stage+"」，儀表板已更新");render()}
+function delOpp(id){if(!guard(true))return;S.opps=S.opps.filter(function(o){return o.id!==id});render()}
+function runWorkflow(kind,o){
+ if(kind==="created"&&S.rules[0].on){S.tasks.unshift({id:Date.now()+1,title:"跟進新商機："+o.name,due:"2027-01-16",link:o.name,done:false});
+  S.log.unshift("（模擬）觸發器「商機建立」→ 已自動建立跟進任務："+o.name)}
+ if(kind==="negotiation"&&S.rules[1].on){S.tasks.unshift({id:Date.now()+2,title:"議價確認："+o.name,due:"2027-01-17",link:o.name,done:false});
+  S.log.unshift("（模擬）觸發器「進入議價」→ 已自動建立確認任務："+o.name)}}
+
+function vTasks(){
+ return head("任務 Tasks","跟進事項清單，可關聯到公司或商機。工作流自動產生的任務也會出現在這裡。")
+ +'<form class="add" style="margin-top:16px" onsubmit="return addTask(event)">'+fld("任務內容 *","t_title","","打電話給…")
+ +'<label>到期日<input id="t_due" type="date" value="2027-01-18"></label>'
+ +'<label>關聯記錄<select id="t_link">'+S.companies.concat(S.opps).map(function(x){return "<option>"+esc(x.name)+"</option>"}).join("")+"</select></label>"
+ +'<label>&nbsp;<button class="pri">＋ 新增任務</button></label></form>'
+ +'<div class="list">'+S.tasks.map(function(t){return '<div class="item"><div class="'+(t.done?"done":"")+'"><b>'+esc(t.title)+'</b><br><span class="small mut">到期 '+t.due+" · 關聯："+esc(t.link)+'</span></div>'
+ +'<div class="rowbtns"><button class="sm '+(t.done?"":"pri")+'" onclick="toggleTask('+t.id+')">'+(t.done?"↩ 取消完成":"✓ 標記完成")+'</button>'
+ +'<button class="sm" onclick="delTask('+t.id+')">刪除</button></div></div>'}).join("")+"</div>"}
+function addTask(e){e.preventDefault();if(!guard())return false;var n=$("t_title").value.trim();if(!n)return false;
+ S.tasks.unshift({id:Date.now(),title:n,due:$("t_due").value,link:$("t_link").value,done:false});toast("任務已新增");render();return false}
+function toggleTask(id){if(!guard())return;var t=S.tasks.filter(function(x){return x.id===id})[0];t.done=!t.done;render()}
+function delTask(id){if(!guard(true))return;S.tasks=S.tasks.filter(function(t){return t.id!==id});render()}
+
+function vNotes(){
+ return head("筆記 Notes","訪談重點、客戶需求都記在這裡，附到公司或商機上，之後查得到脈絡。")
+ +'<form class="add" style="margin-top:16px" onsubmit="return addNote(event)">'+fld("標題 *","n_title","","訪談重點")
+ +'<label>關聯記錄<select id="n_link">'+S.companies.concat(S.opps).map(function(x){return "<option>"+esc(x.name)+"</option>"}).join("")+"</select></label>"
+ +'<label style="grid-column:span 2">內容<textarea id="n_body" placeholder="記下重點…"></textarea></label>'
+ +'<label>&nbsp;<button class="pri">＋ 新增筆記</button></label></form>'
+ +'<div class="grid">'+S.notes.map(function(n){return '<section class="card"><h3>'+esc(n.title)+'</h3><p class="small" style="line-height:1.65">'+esc(n.body)+'</p><span class="pill">'+esc(n.link)+"</span></section>"}).join("")+"</div>"}
+function addNote(e){e.preventDefault();if(!guard())return false;var n=$("n_title").value.trim();if(!n)return false;
+ S.notes.unshift({id:Date.now(),title:n,body:$("n_body").value.trim(),link:$("n_link").value});toast("筆記已新增");render();return false}
+
+function vCalendar(){
+ var ev={};S.tasks.forEach(function(t){(ev[t.due]=ev[t.due]||[]).push("任務："+t.title)});
+ S.opps.forEach(function(o){(ev[o.close]=ev[o.close]||[]).push("結案："+o.name)});
+ var days="";for(var d=1;d<=31;d++){var key="2027-01-"+(d<10?"0":"")+d;
+  days+='<div class="day"><b>1/'+d+"</b>"+(ev[key]||[]).map(function(e){return '<div class="ev">'+esc(e)+"</div>"}).join("")+"</div>"}
+ return head("日曆 Calendar","原版可把任務到期日、商機結案日放上日曆檢視。這裡示範 2027 年 1 月，由任務與商機資料自動產生。")
+ +'<div class="cal" style="margin-top:16px">'+days+"</div>"
+ +'<section class="card" style="margin-top:14px"><h2>Email／行事曆同步（示範時間軸）</h2>'
+ +'<p class="small" style="line-height:1.7"><span class="pill w">blocked</span> 真實同步需要連接你的 Google／Microsoft 帳號，這個學習展示不能、也不該要你的帳號密碼，所以只用示範時間軸呈現原版長相：</p>'
+ +'<p class="small">📧 2027-01-09 陳小玲（示範）寄來議價回覆 — 已自動掛到鼎泰精密<br>📅 2027-01-14 與好味食品提案會議 — 已自動掛到商機<br>📧 2027-01-11 王大文（示範）寄來需求文件 — 已自動掛到雲端顧問</p></section>'}
+
+function vCustom(){
+ return head("自訂物件／自訂欄位","Twenty 賣點之一：不用寫程式，就能加自己的資料類型（物件）與欄位。新增的自訂欄位會立刻出現在公司表單與表格。")
+ +'<div class="two" style="margin-top:16px"><section class="card"><h2>自訂欄位 Custom Fields（公司）</h2>'
+ +S.customFields.map(function(f){return '<p><span class="pill b">'+esc(f.name)+"</span> <span class='small mut'>型別："+esc(f.type)+"</span></p>"}).join("")
+ +'<form onsubmit="return addField(event)" style="display:grid;gap:9px;margin-top:12px"><input id="cf_name" placeholder="新欄位名稱，例如：統一編號">'
+ +'<select id="cf_type"><option>文字</option><option>數字</option><option>日期</option><option>選項</option></select><button class="pri">＋ 新增欄位（需管理員）</button></form></section>'
+ +'<section class="card"><h2>自訂物件 Custom Objects</h2>'
+ +S.customObjects.map(function(o,oi){return "<h3>"+esc(o.name)+"</h3>"+o.records.map(function(r){return '<p class="small">• <b>'+esc(r.name)+"</b> — "+esc(r.detail)+"</p>"}).join("")
+   +'<form onsubmit="return addRecord(event,'+oi+')" style="display:grid;gap:8px;margin:10px 0 16px"><input id="rec_n'+oi+'" placeholder="新記錄名稱"><input id="rec_d'+oi+'" placeholder="說明"><button class="sm">＋ 新增記錄</button></form>'}).join("")
+ +'<form onsubmit="return addObject(event)" style="display:grid;gap:9px"><input id="co_name" placeholder="新物件名稱，例如：維修工單 Tickets"><button class="pri">＋ 新增物件類型（需管理員）</button></form></section></div>'}
+function addField(e){e.preventDefault();if(!guard(true))return false;var n=$("cf_name").value.trim();if(!n)return false;
+ S.customFields.push({name:n,type:$("cf_type").value});S.companies.forEach(function(c){c.custom[n]=""});
+ toast("欄位「"+n+"」已加到公司，去公司頁填值");render();return false}
+function addObject(e){e.preventDefault();if(!guard(true))return false;var n=$("co_name").value.trim();if(!n)return false;
+ S.customObjects.push({name:n,records:[]});toast("物件「"+n+"」已建立");render();return false}
+function addRecord(e,oi){e.preventDefault();if(!guard())return false;var n=$("rec_n"+oi).value.trim();if(!n)return false;
+ S.customObjects[oi].records.push({name:n,detail:$("rec_d"+oi).value.trim()});toast("記錄已新增");render();return false}
+
+function vAutomation(){
+ return head("工作流 Workflows（模擬）","原版可設定「觸發器 → 動作」自動化，例如新商機建立就自動建跟進任務。這裡是規則模擬：開關真的有效，去新增商機或把商機移到議價，任務會自動出現。")
+ +'<div class="list" style="margin-top:16px">'+S.rules.map(function(r){return '<div class="item"><div><b>'+esc(r.name)+'</b><br><span class="small mut">觸發器 Trigger → 動作 Action（模擬執行，非真實後端）</span></div>'
+ +'<button class="sm '+(r.on?"pri":"")+'" onclick="toggleRule('+r.id+')">'+(r.on?"● 啟用中":"○ 已停用")+"</button></div>"}).join("")+"</div>"
+ +'<section class="card" style="margin-top:14px"><h2>執行紀錄</h2>'+S.log.map(function(l){return '<p class="small">'+esc(l)+"</p>"}).join("")
+ +'<button class="pri" onclick="go(\'opps\')">去新增商機試觸發 →</button></section>'}
+function toggleRule(id){if(!guard())return;var r=S.rules.filter(function(x){return x.id===id})[0];r.on=!r.on;render()}
+
+function vApi(){
+ return head("API／CSV 匯入匯出","原版提供 REST／GraphQL API 與 CSV 匯入匯出，讓別的系統接資料。這裡 API 是模擬查詢（回傳目前資料的 JSON），CSV 匯出／匯入是真的能用。")
+ +'<div class="two" style="margin-top:16px"><section class="card"><h2>API 模擬查詢</h2>'
+ +'<label class="small mut">端點<select id="api_ep" style="margin-top:6px"><option value="companies">GET /rest/companies</option><option value="people">GET /rest/people</option><option value="opps">GET /rest/opportunities</option><option value="graphql">POST /graphql（查詢商機）</option></select></label>'
+ +'<div class="rowbtns"><button class="pri" onclick="runApi()">▶ 送出查詢（模擬）</button></div><pre id="api_out">按上面按鈕，這裡會顯示回傳的 JSON。</pre></section>'
+ +'<section class="card"><h2>CSV 匯出／匯入</h2><p class="small mut">匯出會真的下載檔案；匯入請貼上 CSV，每行一家公司，格式：公司名稱,產業,城市,員工人數</p>'
+ +'<div class="rowbtns"><button onclick="exportCsv(\'companies\')">⬇ 匯出公司 CSV</button><button onclick="exportCsv(\'opps\')">⬇ 匯出商機 CSV</button></div>'
+ +'<textarea id="csv_in" style="margin-top:12px" placeholder="大同機械（示範）,製造業,新北市,50&#10;小美烘焙（示範）,食品零售,高雄市,12"></textarea>'
+ +'<div class="rowbtns"><button class="pri" onclick="importCsv()">⬆ 匯入公司</button></div></section></div>'}
+function runApi(){var ep=$("api_ep").value,data=ep==="graphql"?{data:{opportunities:{edges:S.opps.map(function(o){return{node:o}})}}}
+ :{data:ep==="companies"?S.companies:ep==="people"?S.people:S.opps,totalCount:(ep==="companies"?S.companies:ep==="people"?S.people:S.opps).length};
+ $("api_out").textContent=JSON.stringify(data,null,2)}
+function exportCsv(kind){var rows=kind==="companies"?[["name","industry","city","employees"]].concat(S.companies.map(function(c){return[c.name,c.industry,c.city,c.employees]}))
+ :[["name","company","amount","stage","closeDate"]].concat(S.opps.map(function(o){return[o.name,coName(o.companyId),o.amount,o.stage,o.close]}));
+ var csv="\ufeff"+rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="twenty-demo-"+kind+".csv";a.click();toast("CSV 已下載")}
+function importCsv(){if(!guard())return;var lines=$("csv_in").value.trim().split(/\n+/).filter(Boolean);var n=0;
+ lines.forEach(function(l){var p=l.split(",").map(function(x){return x.trim()});if(p[0]){S.companies.push({id:Date.now()+n,name:p[0],industry:p[1]||"未分類",city:p[2]||"—",employees:+p[3]||0,custom:{}});n++}});
+ toast(n?"已匯入 "+n+" 家公司，去公司頁看":"沒有可匯入的資料");if(n)go("companies")}
+
+function vCoverage(){
+ var items=[
+ ["1","Companies 公司清單／新增／編輯","done","公司頁可新增、編輯、刪除（刪除需管理員）"],
+ ["2","People 聯絡人與所屬公司關聯","done","聯絡人頁，下拉選公司建立關聯"],
+ ["3","Opportunities 商機管線 stages","done","看板按鈕移階段，儀表板即時更新"],
+ ["4","Table view 表格檢視","done","商機頁可切表格；公司／聯絡人為表格"],
+ ["5","Kanban view 看板檢視","done","商機六階段看板"],
+ ["6","Calendar view 日曆檢視","done","2027/1 日曆由任務＋結案日自動產生"],
+ ["7","Views 篩選／排序／分組／儲存檢視","done","搜尋、產業篩選、排序、儲存檢視（分組以看板階段呈現）"],
+ ["8","Tasks 任務","done","新增／完成切換／關聯記錄"],
+ ["9","Notes 筆記","done","新增筆記附到公司／商機"],
+ ["10","Dashboards 儀表板圖表","done","管線金額與階段分布即時計算"],
+ ["11","Custom objects 自訂物件","done","可新增物件類型與記錄"],
+ ["12","Custom fields 自訂欄位","done","新增欄位即出現在公司表單與表格"],
+ ["13","Workflows 自動化 trigger→action","sim","規則模擬：建商機／進議價自動建任務"],
+ ["14","Email／calendar sync","blocked","需真 Google／Microsoft 帳號，只做示範時間軸"],
+ ["15","REST／GraphQL API","sim","模擬查詢回傳目前資料 JSON"],
+ ["16","CSV import／export","done","匯出真下載、貼上真匯入"],
+ ["17","Permissions & roles","done","左側切換管理員／編輯者／唯讀，權限真的擋"],
+ ["18","AI agents、真 webhook、真自架後端","blocked","需真實後端與金鑰，學習展示不假裝有"]];
+ var done=items.filter(function(i){return i[2]==="done"}).length,sim=items.filter(function(i){return i[2]==="sim"}).length;
+ return head("覆蓋清單（依原版文件盤點，共 18 項）","完成 "+done+" 項、模擬 "+sim+" 項、blocked "+(18-done-sim)+" 項。模擬與 blocked 都誠實標示，不假裝是真功能。")
+ +'<div class="list" style="margin-top:16px">'+items.map(function(i){
+  var tag=i[2]==="done"?'<span class="pill g">✓ 完成</span>':i[2]==="sim"?'<span class="pill w">模擬</span>':'<span class="pill" style="background:#fde2d5;color:var(--bad)">blocked</span>';
+  return '<div class="item"><div><b>'+i[0]+". "+esc(i[1])+'</b><br><span class="small mut">'+esc(i[3])+"</span></div>"+tag+"</div>"}).join("")+"</div>"
+ +'<section class="card" style="margin-top:14px"><h2>找缺點（照原版做完後）</h2><p class="small" style="line-height:1.75">1. 資料不保存：原版有資料庫，這展示重新整理就還原。<br>2. 看板用按鈕移階段，原版是拖曳。<br>3. 沒有真 Email 同步、AI agent、webhook——都要真帳號／後端。<br>4. 權限只有三角色示範，原版可細到物件與欄位層級。</p></section>'}
+
+var views={dashboard:vDashboard,companies:vCompanies,people:vPeople,opps:vOpps,tasks:vTasks,notes:vNotes,calendar:vCalendar,custom:vCustom,automation:vAutomation,api:vApi,coverage:vCoverage};
+function render(keepFocus){renderNav();$("view").innerHTML=views[S.view]();
+ if(keepFocus){var s=document.querySelector('input[type=search]');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}}
+$("role").addEventListener("change",function(){toast("已切換角色："+$("role").selectedOptions[0].textContent);render()});
+render();
+</script></body></html>
